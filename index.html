@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pastelería Dulce Sabor</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8f2;
+        }
+        header {
+            background: #ff7aa2;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background: #333;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #ff7aa2;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #e7668c;
+        }
+        #carrito {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #ff7aa2;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        #lista-carrito {
+            position: fixed;
+            right: 20px;
+            bottom: 80px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 250px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            display: none;
+        }
+        #lista-carrito h3 {
+            margin-top: 0;
+        }
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Amor a la pasteleria</h1>
+        <p></p>
+    </header><nav>
+    <a href="#productos">Productos</a>
+    <a href="73622212">Contacto</a>
+</nav>
+
+<section id="productos" class="productos">
+    <div class="card">
+        <img src="https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480_1_5x/img/recipe/ras/Assets/5054EE1D-15EE-412C-8AA1-72A4DA244E34/Derivates/90ADA8E1-6472-4BC8-9846-E06D88BE4211.jpg" alt="Pastel de chocolate" />
+        <h3>Pastel de Chocolate</h3>
+        <p>Precio: 50 Bs</p>
+        <button onclick="agregarCarrito('Pastel de Chocolate', 50)">Añadir al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="https://media.istockphoto.com/id/880443720/es/foto/decorar-bizcocho-de-vainilla-con-crema-y-chocolate-blanco-rodajas-de-pastel-en-el-plato-blanco.jpg?s=612x612&w=0&k=20&c=MHPolA16GGXe1F-pJFLqj4K9OTkwfSUzbXLj1UyX4fw=" alt="Pastel de vainilla" />
+        <h3>Pastel de Vainilla</h3>
+        <p>Precio: 45 Bs</p>
+        <button onclick="agregarCarrito('Pastel de Vainilla', 45)">Añadir al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="https://www.recetasjudias.com/wp-content/uploads/2015/10/Tres-Leches-Cake-17-1024x683-1.jpg"Cupcakes" />
+        <h3>pastel 3 leche</h3>
+        <p>Precio: 55Bs c/u</p>
+        <button onclick="agregarCarrito('Cupcakes', 5)">Añadir al carrito</button>
+    </div>
+</section>
+
+<div id="lista-carrito">
+    <h3>Carrito</h3>
+    <ul id="items"></ul>
+    <div class="whatsapp-btn" onclick="enviarWhatsApp()">Enviar pedido por WhatsApp</div>
+</div>
+
+<div id="carrito" onclick="toggleCarrito()">🛒 Carrito</div>
+
+<script>
+    let carrito = [];
+
+    function agregarCarrito(nombre, precio) {
+        carrito.push({ nombre, precio });
+        actualizarCarrito();
+        alert(nombre + " añadido al carrito");
+    }
+
+    function actualizarCarrito() {
+        const lista = document.getElementById("items");
+        lista.innerHTML = "";
+        carrito.forEach(item => {
+            let li = document.createElement("li");
+            li.textContent = `${item.nombre} - ${item.precio} Bs`;
+            lista.appendChild(li);
+        });
+    }
+
+    function toggleCarrito() {
+        const carritoDiv = document.getElementById("lista-carrito");
+        carritoDiv.style.display = carritoDiv.style.display === "none" ? "block" : "none";
+    }
+
+    function enviarWhatsApp() {
+        if (carrito.length === 0) {
+            alert("El carrito está vacío");
+            return;
+        }
+
+        let mensaje = "Hola, quiero hacer el siguiente pedido:%0A";
+        carrito.forEach(item => {
+            mensaje += `- ${item.nombre}: ${item.precio} Bs%0A`;
+        });
+
+        let url = `https://wa.me/59170000000?text=${mensaje}`;
+        window.open(url, "_blank");
+    }
+</script>
+
+</body>
+</html>
